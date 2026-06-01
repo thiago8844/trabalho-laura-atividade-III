@@ -1,0 +1,558 @@
+PROGRAMAÇÃO ORIENTADA A OBJETOS II
+RESPOSTAS DOS CENÁRIOS 01 A 05
+
+============================================================
+CENÁRIO 01 - ESTACIONAMENTO
+============================================================
+
+1. Entidades / classes que devem ser criadas
+
+- Veiculo
+- Carro
+- Moto
+- Caminhao
+- Ticket
+- Estacionamento
+- Pagamento
+- PagamentoDinheiro
+- PagamentoCartao
+
+2. Entidades que possuem ações / métodos
+
+Veiculo:
+- Informar tipo do veículo
+- Informar valor base de cobrança
+
+Exemplo em C#:
+decimal CalcularValorBase();
+
+Carro:
+- Define a regra de cobrança para carro
+
+Moto:
+- Define a regra de cobrança para moto
+
+Caminhao:
+- Define a regra de cobrança para caminhão
+
+Ticket:
+- Registrar entrada
+- Registrar saída
+- Calcular tempo de permanência
+- Calcular valor total a pagar
+- Marcar ticket como pago
+
+Estacionamento:
+- Registrar entrada de veículo
+- Emitir ticket
+- Registrar saída de veículo
+- Finalizar cobrança
+
+Pagamento:
+- Realizar pagamento
+
+PagamentoDinheiro:
+- Efetuar pagamento em dinheiro
+
+PagamentoCartao:
+- Efetuar pagamento no cartão
+- Validar pagamento
+
+3. Necessidade de interface
+
+Sim.
+
+Interface para forma de pagamento.
+
+Exemplo em C#:
+interface IFormaPagamento
+{
+    void Pagar(decimal valor);
+}
+
+Comportamento:
+- Pagar um valor
+
+Também pode existir uma interface para cálculo de cobrança:
+
+interface ICalculoTarifa
+{
+    decimal CalcularValor();
+}
+
+Comportamento:
+- Calcular o valor da permanência
+
+4. Relacionamentos entre as classes
+
+- Carro, Moto e Caminhao herdam de Veiculo.
+- Ticket possui um Veiculo.
+- Estacionamento gera e controla Tickets.
+- Ticket usa uma forma de Pagamento.
+- PagamentoDinheiro e PagamentoCartao implementam IFormaPagamento.
+
+5. Onde tratar exceções
+
+O desenvolvedor deve tratar exceções:
+
+- Ao registrar veículo sem placa.
+- Ao tentar finalizar ticket inexistente.
+- Ao tentar pagar um ticket já pago.
+- Ao calcular valor sem registrar a saída.
+- Ao informar data de saída menor que data de entrada.
+- Ao ocorrer falha no pagamento com cartão.
+- Ao receber valor de pagamento inválido.
+
+
+============================================================
+CENÁRIO 02 - PLATAFORMA DE CURSOS
+============================================================
+
+1. Entidades / classes que devem ser criadas
+
+- Aluno
+- Curso
+- CursoGratuito
+- CursoPago
+- Aula
+- Matricula
+- Progresso
+- Pagamento
+- PagamentoCartao
+- PagamentoPix
+
+2. Entidades que possuem ações / métodos
+
+Aluno:
+- Realizar matrícula
+- Assistir aula
+- Consultar progresso
+
+Curso:
+- Adicionar aula
+- Listar aulas
+- Informar valor do curso
+
+CursoGratuito:
+- Informar que o valor é zero
+
+CursoPago:
+- Informar valor do curso
+- Solicitar pagamento
+
+Aula:
+- Exibir dados da aula
+- Marcar aula como assistida
+
+Matricula:
+- Vincular aluno ao curso
+- Registrar progresso
+- Verificar conclusão do curso
+
+Progresso:
+- Calcular percentual concluído
+- Registrar aulas concluídas
+
+Pagamento:
+- Realizar pagamento
+
+PagamentoCartao:
+- Processar pagamento com cartão
+
+PagamentoPix:
+- Processar pagamento via Pix
+
+3. Necessidade de interface
+
+Sim.
+
+Interface para pagamento:
+
+interface IFormaPagamento
+{
+    void Pagar(decimal valor);
+}
+
+Comportamento:
+- Pagar o valor do curso
+
+Também pode existir uma interface para curso:
+
+interface ICurso
+{
+    decimal ObterValor();
+}
+
+Comportamento:
+- Retornar o valor do curso
+
+4. Relacionamentos entre as classes
+
+- Aluno pode possuir várias Matriculas.
+- Curso pode possuir várias Aulas.
+- Matricula relaciona Aluno com Curso.
+- CursoGratuito e CursoPago herdam de Curso.
+- CursoPago usa uma forma de Pagamento.
+- PagamentoCartao e PagamentoPix implementam IFormaPagamento.
+- Progresso pertence a uma Matricula.
+
+5. Onde tratar exceções
+
+O desenvolvedor deve tratar exceções:
+
+- Ao tentar matricular aluno em curso inexistente.
+- Ao tentar matricular aluno já matriculado no mesmo curso.
+- Ao tentar acessar aula que não pertence ao curso.
+- Ao tentar registrar progresso sem matrícula.
+- Ao tentar acessar curso pago sem pagamento aprovado.
+- Ao ocorrer falha no pagamento por cartão ou Pix.
+- Ao cadastrar curso pago com valor inválido.
+
+
+============================================================
+CENÁRIO 03 - SERVIÇOS TÉCNICOS
+============================================================
+
+1. Entidades / classes que devem ser criadas
+
+- Cliente
+- Tecnico
+- OrdemServico
+- Servico
+- ServicoManutencao
+- ServicoInstalacao
+- ServicoSuporte
+- StatusOrdemServico
+
+2. Entidades que possuem ações / métodos
+
+Cliente:
+- Abrir ordem de serviço
+- Consultar ordem de serviço
+
+Tecnico:
+- Executar ordem de serviço
+- Finalizar atendimento
+
+OrdemServico:
+- Abrir ordem
+- Atribuir técnico
+- Executar serviço
+- Finalizar ordem
+- Calcular valor final
+- Alterar status da ordem
+
+Servico:
+- Calcular preço
+- Executar serviço
+
+ServicoManutencao:
+- Calcular preço da manutenção
+- Executar manutenção
+
+ServicoInstalacao:
+- Calcular preço da instalação
+- Executar instalação
+
+ServicoSuporte:
+- Calcular preço do suporte
+- Executar suporte
+
+StatusOrdemServico:
+- Representa os estados: Aberta, Em execução e Finalizada
+
+3. Necessidade de interface
+
+Sim.
+
+Interface para os tipos de serviço:
+
+interface IServico
+{
+    decimal CalcularPreco();
+    void Executar();
+}
+
+Comportamentos:
+- Calcular preço do serviço
+- Executar o serviço
+
+Essa interface é necessária porque manutenção, instalação e suporte possuem preços e formas de execução diferentes.
+
+4. Relacionamentos entre as classes
+
+- Cliente abre uma ou várias Ordens de Serviço.
+- Tecnico executa uma ou várias Ordens de Serviço.
+- OrdemServico possui um Cliente.
+- OrdemServico possui um Tecnico.
+- OrdemServico possui um Servico.
+- ServicoManutencao, ServicoInstalacao e ServicoSuporte implementam IServico.
+- OrdemServico possui um StatusOrdemServico.
+
+5. Onde tratar exceções
+
+O desenvolvedor deve tratar exceções:
+
+- Ao abrir ordem sem cliente.
+- Ao executar ordem sem técnico.
+- Ao finalizar ordem que ainda não foi executada.
+- Ao executar ordem já finalizada.
+- Ao tentar usar tipo de serviço inválido.
+- Ao calcular valor de serviço inexistente.
+- Ao mudar status da ordem de forma incorreta.
+
+
+============================================================
+CENÁRIO 04 - PLATAFORMA DE STREAMING
+============================================================
+
+1. Entidades / classes que devem ser criadas
+
+- Usuario
+- PlanoAssinatura
+- PlanoBasico
+- PlanoPremium
+- Conteudo
+- Filme
+- Serie
+- Assinatura
+- Pagamento
+- PagamentoCartao
+- PagamentoPix
+
+2. Entidades que possuem ações / métodos
+
+Usuario:
+- Assinar plano
+- Cancelar assinatura
+- Assistir conteúdo
+- Consultar plano atual
+
+PlanoAssinatura:
+- Informar quantidade de telas
+- Informar qualidade de vídeo
+- Verificar acesso ao conteúdo
+- Informar valor mensal
+
+PlanoBasico:
+- Define regras do plano básico
+
+PlanoPremium:
+- Define regras do plano premium
+
+Conteudo:
+- Exibir informações do conteúdo
+- Verificar se é conteúdo premium
+
+Filme:
+- Exibir duração do filme
+
+Serie:
+- Exibir quantidade de temporadas ou episódios
+
+Assinatura:
+- Ativar assinatura
+- Cancelar assinatura
+- Renovar mensalidade
+- Verificar se está ativa
+
+Pagamento:
+- Realizar pagamento mensal
+
+PagamentoCartao:
+- Processar pagamento recorrente no cartão
+
+PagamentoPix:
+- Processar pagamento mensal via Pix
+
+3. Necessidade de interface
+
+Sim.
+
+Interface para pagamento:
+
+interface IFormaPagamento
+{
+    void Pagar(decimal valor);
+}
+
+Comportamento:
+- Realizar pagamento mensal
+
+Também pode existir uma interface para controle de acesso:
+
+interface IControleAcesso
+{
+    bool PermiteAcesso(Conteudo conteudo);
+}
+
+Comportamento:
+- Verificar se o plano permite assistir determinado conteúdo
+
+4. Relacionamentos entre as classes
+
+- Usuario possui uma Assinatura.
+- Assinatura possui um PlanoAssinatura.
+- PlanoBasico e PlanoPremium herdam de PlanoAssinatura.
+- Usuario acessa Conteudo.
+- Filme e Serie herdam de Conteudo.
+- Assinatura possui Pagamento mensal.
+- PagamentoCartao e PagamentoPix implementam IFormaPagamento.
+
+5. Onde tratar exceções
+
+O desenvolvedor deve tratar exceções:
+
+- Ao tentar assistir conteúdo sem assinatura ativa.
+- Ao tentar acessar conteúdo não permitido pelo plano.
+- Ao tentar assinar plano inexistente.
+- Ao ocorrer falha no pagamento mensal.
+- Ao tentar cancelar assinatura já cancelada.
+- Ao informar valor mensal inválido.
+- Ao exceder a quantidade de telas permitidas.
+
+
+============================================================
+CENÁRIO 05 - E-COMMERCE
+============================================================
+
+1. Entidades / classes que devem ser criadas
+
+- Cliente
+- Produto
+- Carrinho
+- ItemCarrinho
+- Pedido
+- ItemPedido
+- Pagamento
+- PagamentoCartao
+- PagamentoPix
+- PagamentoBoleto
+- Entrega
+- EntregaNormal
+- EntregaExpressa
+
+2. Entidades que possuem ações / métodos
+
+Cliente:
+- Adicionar produto ao carrinho
+- Finalizar compra
+- Consultar pedidos
+
+Produto:
+- Informar preço
+- Informar dados do produto
+
+Carrinho:
+- Adicionar produto
+- Remover produto
+- Alterar quantidade
+- Calcular total
+- Converter carrinho em pedido
+
+ItemCarrinho:
+- Armazenar produto e quantidade
+- Calcular subtotal
+
+Pedido:
+- Adicionar itens
+- Calcular total dos produtos
+- Calcular total com frete
+- Definir pagamento
+- Definir entrega
+- Finalizar pedido
+
+ItemPedido:
+- Armazenar produto e quantidade
+- Calcular subtotal do item
+
+Pagamento:
+- Realizar pagamento
+
+PagamentoCartao:
+- Processar pagamento com cartão
+
+PagamentoPix:
+- Processar pagamento via Pix
+
+PagamentoBoleto:
+- Gerar boleto
+
+Entrega:
+- Calcular valor do frete
+- Calcular prazo de entrega
+
+EntregaNormal:
+- Calcular frete normal
+- Calcular prazo normal
+
+EntregaExpressa:
+- Calcular frete expresso
+- Calcular prazo expresso
+
+3. Necessidade de interface
+
+Sim.
+
+Interface para pagamento:
+
+interface IFormaPagamento
+{
+    void Pagar(decimal valor);
+}
+
+Comportamento:
+- Realizar pagamento do pedido
+
+Interface para entrega:
+
+interface IFormaEntrega
+{
+    decimal CalcularFrete();
+    int CalcularPrazo();
+}
+
+Comportamentos:
+- Calcular valor do frete
+- Calcular prazo de entrega
+
+4. Relacionamentos entre as classes
+
+- Cliente possui Carrinho.
+- Carrinho possui vários ItemCarrinho.
+- ItemCarrinho possui um Produto.
+- Carrinho pode ser convertido em Pedido.
+- Pedido possui vários ItemPedido.
+- ItemPedido possui um Produto.
+- Pedido possui uma forma de Pagamento.
+- Pedido possui uma forma de Entrega.
+- PagamentoCartao, PagamentoPix e PagamentoBoleto implementam IFormaPagamento.
+- EntregaNormal e EntregaExpressa implementam IFormaEntrega.
+
+5. Onde tratar exceções
+
+O desenvolvedor deve tratar exceções:
+
+- Ao adicionar produto inexistente ao carrinho.
+- Ao adicionar quantidade inválida.
+- Ao converter carrinho vazio em pedido.
+- Ao finalizar pedido sem pagamento.
+- Ao finalizar pedido sem entrega.
+- Ao tentar pagar pedido já pago.
+- Ao ocorrer falha no pagamento.
+- Ao calcular frete com entrega inválida.
+- Ao cadastrar produto com preço inválido.
+
+
+============================================================
+OBSERVAÇÃO FINAL
+============================================================
+
+A modelagem utiliza os principais conceitos de Programação Orientada a Objetos:
+
+- Classes para representar entidades do sistema.
+- Herança para especializações, como Carro, Moto e Caminhão.
+- Interfaces para comportamentos variáveis, como pagamento, entrega e execução de serviço.
+- Encapsulamento para proteger os dados internos das classes.
+- Polimorfismo para permitir que diferentes formas de pagamento, entrega ou serviço sejam usadas de maneira uniforme.
+- Tratamento de exceções nos pontos críticos do processo, principalmente em cadastros inválidos, pagamentos, cálculos e mudanças de status.
